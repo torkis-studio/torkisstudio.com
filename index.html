@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torkis Studio</title>
+  <meta name="description" content="Torkis Studio — iPhone ve Android oyunları, uygulamaları. Games and apps for iPhone and Android.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/assets/goalpong-icon.png">
+  <style>
+    [data-lang] { display: none; }
+    html[lang="tr"] [data-lang="tr"], html[lang="en"] [data-lang="en"] { display: block; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <a class="brand" lang="en" href="/">Torkis <span>Studio</span></a>
+    <nav class="lang"><a href="?lang=tr">Türkçe</a><a href="?lang=en">English</a></nav>
+  </header>
+
+  <section data-lang="tr">
+    <h1>Torkis Studio</h1>
+    <p class="lead">iPhone ve Android için küçük, hızlı ve eğlenceli oyunlar ve uygulamalar.</p>
+  </section>
+  <section data-lang="en">
+    <h1>Torkis Studio</h1>
+    <p class="lead">Small, quick and fun games and apps for iPhone and Android.</p>
+  </section>
+
+  <div class="apps">
+    <article class="app">
+      <img src="/assets/biteback-icon.png" alt="">
+      <div>
+        <h2>Bite Siege: Bug Tower Defense</h2>
+        <p data-lang="tr">Böcekler turtanın peşinde. Masayı mutfakta ne varsa onunla savun.</p>
+        <p data-lang="en">Insects are after the pie. Defend the table with what the kitchen has.</p>
+        <div class="links">
+          <a href="/biteback/support/?lang=tr" data-lang="tr">Destek</a>
+          <a href="/biteback/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
+          <a href="/biteback/support/?lang=en" data-lang="en">Support</a>
+          <a href="/biteback/privacy/?lang=en" data-lang="en">Privacy Policy</a>
+        </div>
+      </div>
+    </article>
+    <article class="app">
+      <img src="/assets/goalpong-icon.png" alt="">
+      <div>
+        <h2>Goal Pong: Arcade Soccer</h2>
+        <p data-lang="tr">Kalecini sürükle, kaleni koru, rakip kaleye gol at.</p>
+        <p data-lang="en">Drag your keeper, guard your goal, score in theirs.</p>
+        <div class="links">
+          <a href="/goalpong/support/?lang=tr" data-lang="tr">Destek</a>
+          <a href="/goalpong/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
+          <a href="/goalpong/support/?lang=en" data-lang="en">Support</a>
+          <a href="/goalpong/privacy/?lang=en" data-lang="en">Privacy Policy</a>
+        </div>
+      </div>
+    </article>
+    <article class="app">
+      <img src="/hearish/icon.png" alt="">
+      <div>
+        <h2>Hearish: Perfect Pitch Game</h2>
+        <p data-lang="tr">Bir nota duy, sonra aynısını bul. Kulağın ne kadar iyi?</p>
+        <p data-lang="en">Hear a note, then find it again. How good is your ear?</p>
+        <div class="links">
+          <a href="/hearish/support/?lang=tr" data-lang="tr">Destek</a>
+          <a href="/hearish/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
+          <a href="/hearish/support/?lang=en" data-lang="en">Support</a>
+          <a href="/hearish/privacy/?lang=en" data-lang="en">Privacy Policy</a>
+        </div>
+      </div>
+    </article>
+    <article class="app">
+      <img src="/assets/walletmon-icon.png" alt="">
+      <div>
+        <h2>WalletMon</h2>
+        <p data-lang="tr">Gelirini, giderini ve birikimini tek yerde gör.</p>
+        <p data-lang="en">See your income, spending and savings in one place.</p>
+        <div class="links">
+          <a href="https://walletmon.app/" data-lang="tr">walletmon.app</a>
+          <a href="https://walletmon.app/en/" data-lang="en">walletmon.app</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p data-lang="tr">İletişim: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a></p>
+    <p data-lang="en">Contact: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a></p>
+  </footer>
+</main>
+<script>
+  // Shows the visitor's language: ?lang=en / ?lang=tr, else the browser's.
+  (function () {
+    var lang = new URLSearchParams(location.search).get('lang') || (navigator.language || '').slice(0, 2);
+    document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
+  })();
+</script>
+</body>
+</html>

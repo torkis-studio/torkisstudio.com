@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destek / Support — Goal Pong</title>
+  <meta name="description" content="Goal Pong: Arcade Soccer destek ve sık sorulan sorular. Support and FAQ.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/assets/goalpong-icon.png">
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <a class="brand" lang="en" href="/">Torkis <span>Studio</span></a>
+    <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+  </header>
+
+  <!-- ============================== TÜRKÇE ============================== -->
+  <article id="tr" lang="tr">
+    <h1>Goal Pong Destek</h1>
+    <p class="meta">Goal Pong: Arcade Soccer</p>
+    <p>Bir sorun mu var, bir öneriniz mi? Yazın: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a>. Cihaz modelinizi ve iOS sürümünüzü eklerseniz daha hızlı yardımcı olabiliriz.</p>
+
+    <h2>Sık sorulanlar</h2>
+    <h3>Nasıl oynanır?</h3>
+    <p>OYNA'ya, sonra oyun planında HAZIR'a dokun. Kalecini parmağınla sağa sola sürükle, şutları kurtar, topu rakip kaleye gönder. Sahanın altındaki güçleri doğru anda kullan.</p>
+    <h3>Maç hakkı nasıl işler?</h3>
+    <p>En fazla 5 maç hakkın birikir. Harcadığın her hak 10 dakika sonra geri gelir, birer birer: 5'ten 3'e düştüysen 20 dakika sonra yine 5 hakkın olur. Ana ekran sıradaki hakkın ne zaman geleceğini gösterir. Hakların bitince beklemek istemezsen kısa bir reklamı sonuna kadar izle, hemen bir maç daha oyna.</p>
+    <h3>Gerçek oyunculara karşı nasıl oynarım?</h3>
+    <p>Cihazında Game Center'a giriş yap. Hızlı maçta önce kendi liginden bir oyuncu aranır; bulunamazsa bot gelir. Bir arkadaşını Game Center üzerinden davet de edebilirsin.</p>
+    <h3>Turnuva neden kilitli?</h3>
+    <p>Turnuva, ligin istediği kupa ve tecrübe taşı sayısına ulaşınca açılır. Ana ekrandaki çubuklar ne kadar kaldığını gösterir.</p>
+    <h3>Reklam izinlerimi nasıl değiştiririm?</h3>
+    <p>Takip iznini iOS'ta <em>Ayarlar → Gizlilik ve Güvenlik → Takip</em>'ten değiştirebilirsin. Avrupa'da reklam onayını oyunun <em>Ayarlar → Reklam gizlilik seçenekleri</em> satırından değiştirebilirsin.</p>
+    <h3>Verilerimi nasıl sildiririm?</h3>
+    <p>Yukarıdaki adrese yaz; hesabını ve oyun verilerini 30 gün içinde sileriz. Ayrıntılar <a href="/goalpong/privacy/?lang=tr">Gizlilik Politikası</a>'nda.</p>
+  </article>
+
+  <hr>
+
+  <!-- ============================== ENGLISH ============================== -->
+  <article id="en" lang="en">
+    <h1>Goal Pong Support</h1>
+    <p class="meta">Goal Pong: Arcade Soccer</p>
+    <p>Found a problem or have an idea? Write to <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a>. Adding your device model and iOS version helps us answer faster.</p>
+
+    <h2>Frequently asked</h2>
+    <h3>How do I play?</h3>
+    <p>Tap PLAY, then READY on the game plan. Drag your keeper left and right, save the shots and send the ball into the other goal. Use the power-ups under the pitch at the right moment.</p>
+    <h3>How do matches refill?</h3>
+    <p>Up to 5 matches build up. Each one you play comes back 10 minutes later, one at a time: down from 5 to 3, you are back at 5 twenty minutes later. The home screen shows when the next one is due. With none left and no wish to wait, watch a short ad to the end and play one more right away.</p>
+    <h3>How do I play against real people?</h3>
+    <p>Sign in to Game Center on your device. A quick match first looks for a player from your league; if nobody is found, a bot joins. You can also invite a friend through Game Center.</p>
+    <h3>Why is the tournament locked?</h3>
+    <p>The tournament opens once you have the trophies and gems your league asks for. The bars on the home screen show how far you are.</p>
+    <h3>How do I change my ad choices?</h3>
+    <p>Change tracking permission in iOS under <em>Settings → Privacy &amp; Security → Tracking</em>. In Europe, change your ad consent in the game under <em>Settings → Ad privacy options</em>.</p>
+    <h3>How do I get my data deleted?</h3>
+    <p>Write to the address above; we delete your account and game data within 30 days. See the <a href="/goalpong/privacy/?lang=en">Privacy Policy</a> for details.</p>
+  </article>
+</main>
+<script>
+  // Opens at the visitor's language: ?lang=en / ?lang=tr, else the browser's.
+  (function () {
+    if (location.hash) return;
+    var lang = new URLSearchParams(location.search).get('lang') || (navigator.language || '').slice(0, 2);
+    if (lang !== 'tr') location.replace('#en');
+  })();
+</script>
+</body>
+</html>
