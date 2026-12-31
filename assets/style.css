@@ -1,40 +1,47 @@
-/* Torkis Studio site — shared by every page. */
+/* Torkis Studio, torkisstudio.com: what every page shares. The home page adds studio.css. */
+@font-face { font-family: Mulish; src: url(/assets/font/Mulish-Bold.ttf) format("truetype"); font-weight: 600 900; font-display: swap; }
 :root {
-  --bg: #0b1020;
-  --surface: #11182c;
-  --text: #e8ecf4;
-  --muted: #9aa4b8;
-  --accent: #22c55e;
-  --gold: #ffd400;
-  --line: #26304a;
+  --paper: #f5f6f3;
+  --card: #ffffff;
+  --ink: #15231e;
+  --soft: #55635d;
+  --line: #d9dfda;
+  --link: #0d6552;
+  --coral: #c4492b;
+  --head: Mulish, "Avenir Next", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-a { color: var(--accent); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 58px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, .brand { font-family: var(--head); font-weight: 700; text-wrap: balance; }
 
-/* Top bar: the studio name, home link and language switch. */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 15px; }
-.brand span { color: var(--gold); }
-nav.lang { display: flex; gap: 12px; font-size: 14px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 80px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.brand { color: var(--ink); text-decoration: none; font-size: 20px; letter-spacing: -.01em; }
+.brand span { color: var(--link); }
+nav.lang { display: flex; gap: 4px; font-size: 15px; }
+nav.lang a { padding: 10px; }
 
-h1 { font-size: 28px; line-height: 1.25; margin: 32px 0 4px; }
-h2 { font-size: 20px; margin: 28px 0 8px; color: var(--gold); }
-h3 { font-size: 16px; margin: 18px 0 4px; }
-.meta { color: var(--muted); margin-top: 0; }
-.summary { border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; background: var(--surface); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.wrap h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 40px 0 6px; }
+.wrap h2 { font-size: 23px; line-height: 1.3; margin: 40px 0 8px; }
+.wrap h3 { font-size: 17px; margin: 24px 0 2px; }
+.wrap p, .wrap ul, .wrap ol { margin: 0 0 14px; }
+.wrap li { margin: 4px 0; }
+.meta { color: var(--soft); }
+.summary { border-radius: 16px; padding: 18px 22px 6px; margin: 22px 0; background: var(--card); border: 1px solid var(--line); }
+.summary h2 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .table-scroll { overflow-x: auto; }
-hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 64px 0; }
 
-/* Home page: one card per app. */
-.lead { color: var(--muted); font-size: 18px; margin: 8px 0 32px; }
+/* The smaller pages of one app. */
+.lead { color: var(--soft); font-size: 19px; }
 .apps { display: grid; gap: 16px; }
-.app { display: flex; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.app { display: flex; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .app img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-.app h2 { margin: 0; color: var(--text); font-size: 18px; }
-.app p { margin: 2px 0 6px; color: var(--muted); font-size: 14px; }
-.app .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
-footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+.app h2 { margin: 0; font-size: 18px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+footer { margin-top: 48px; color: var(--soft); font-size: 15px; }

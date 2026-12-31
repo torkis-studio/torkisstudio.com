@@ -1,102 +1,162 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Torkis Studio</title>
-  <meta name="description" content="Torkis Studio — iPhone ve Android oyunları, uygulamaları. Games and apps for iPhone and Android.">
-  <link rel="stylesheet" href="/assets/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Torkis Studio: games and apps for your phone</title>
+  <meta name="description" content="Torkis Studio is the small independent studio behind WalletMon, Goal Pong, Bite Siege and Hearish. Apps, support and privacy pages.">
+  <link rel="canonical" href="https://torkisstudio.com/">
+  <link rel="alternate" hreflang="tr" href="https://torkisstudio.com/tr/">
+  <link rel="alternate" hreflang="en" href="https://torkisstudio.com/">
+  <link rel="alternate" hreflang="x-default" href="https://torkisstudio.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Torkis Studio">
+  <meta property="og:description" content="Games and useful apps for your phone.">
+  <meta property="og:url" content="https://torkisstudio.com/">
+  <meta property="og:image" content="https://torkisstudio.com/assets/img/paylasim.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f3">
+  <link rel="icon" type="image/svg+xml" href="/assets/isaret.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="/assets/goalpong-icon.png">
-  <style>
-    [data-lang] { display: none; }
-    html[lang="tr"] [data-lang="tr"], html[lang="en"] [data-lang="en"] { display: block; }
-  </style>
+  <link rel="preload" href="/assets/font/Mulish-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script>
+    // A visitor whose phone speaks Turkish gets the Turkish page, unless they chose a language here before.
+    (function (d) {
+      var kept = null;
+      try { kept = localStorage.getItem('lang'); } catch (e) {}
+      if (d.lang === 'en' && location.pathname === '/' && (kept || navigator.language || '').slice(0, 2) === 'tr') location.replace('/tr/' + location.hash);
+      d.classList.add('js');
+    })(document.documentElement);
+  </script>
 </head>
-<body>
-<main class="wrap">
-  <header class="bar">
-    <a class="brand" lang="en" href="/">Torkis <span>Studio</span></a>
-    <nav class="lang"><a href="?lang=tr">Türkçe</a><a href="?lang=en">English</a></nav>
-  </header>
+<body class="home">
+<a class="skip" href="#apps">Skip to the apps</a>
+<header class="top">
+  <a class="brand" lang="en" href="/">Torkis <span>Studio</span></a>
+  <nav aria-label="Main menu">
+    <a href="#apps">Apps</a>
+    <a href="#support">Support</a>
+    <a class="other" href="/tr/" hreflang="tr" lang="tr" data-keep="tr">Türkçe</a>
+  </nav>
+</header>
 
-  <section data-lang="tr">
-    <h1>Torkis Studio</h1>
-    <p class="lead">iPhone ve Android için küçük, hızlı ve eğlenceli oyunlar ve uygulamalar.</p>
+<main>
+  <section class="hero">
+    <div class="wide hero-text">
+      <h1>Games and useful apps for your phone.</h1>
+      <p>Torkis Studio is small and independent. The people who design and build the apps are the ones who answer when you write.</p>
+    </div>
+    <div class="wide strips" id="apps">
+      <a class="strip" href="#walletmon" style="--pic:url(/assets/img/mon.jpg);--at:50% 82%;--i:0">
+        <span class="cap"><b lang="en">WalletMon</b><i>Budget and savings</i></span></a>
+      <a class="strip" href="#goalpong" style="--pic:url(/assets/img/stadyum.jpg);--at:50% 60%;--i:1">
+        <span class="cap"><b lang="en">Goal Pong</b><i>Arcade soccer</i></span></a>
+      <a class="strip" href="#bitesiege" style="--pic:url(/assets/img/masa.jpg);--at:73% 50%;--i:2">
+        <span class="cap"><b lang="en">Bite Siege</b><i>Defense against bugs</i></span></a>
+      <a class="strip" href="#hearish" style="--pic:url(/assets/img/tel.jpg);--at:30% 50%;--i:3">
+        <span class="cap"><b lang="en">Hearish</b><i>Game for your ear</i></span></a>
+    </div>
   </section>
-  <section data-lang="en">
-    <h1>Torkis Studio</h1>
-    <p class="lead">Small, quick and fun games and apps for iPhone and Android.</p>
+
+  <section class="world w-wallet" id="walletmon">
+    <div class="wide pair">
+      <div class="say">
+        <p class="state out">On the App Store and Google Play</p>
+        <h2 lang="en">WalletMon</h2>
+        <p class="lead">Your income, spending and savings on one screen. Know today what will be left at the end of the month.</p>
+        <ul>
+          <li>Rent, bills and subscriptions in one list</li>
+          <li>Gold, currencies, funds and cash together</li>
+          <li>17 languages, the currency you use</li>
+        </ul>
+        <p class="go">
+          <a class="btn" href="https://apps.apple.com/app/id6824582880"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.walletmon"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00D2FF" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z"/><path fill="#00F076" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z"/><path fill="#FFC900" d="M472.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z"/><path fill="#FF3A44" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
+          <a class="more" href="https://walletmon.app/en/">walletmon.app</a>
+        </p>
+      </div>
+      <div class="show duo">
+        <img class="rise" src="/assets/img/mon.jpg" width="720" height="1280" alt="Mon, WalletMon's mascot, waving with a pocket full of coins" loading="lazy">
+        <img class="screen rise" src="/assets/img/walletmon-en.jpg" width="506" height="1100" alt="WalletMon's summary: cash left, income and spending" loading="lazy">
+      </div>
+    </div>
   </section>
 
-  <div class="apps">
-    <article class="app">
-      <img src="/assets/biteback-icon.png" alt="">
-      <div>
-        <h2>Bite Siege: Bug Tower Defense</h2>
-        <p data-lang="tr">Böcekler turtanın peşinde. Masayı mutfakta ne varsa onunla savun.</p>
-        <p data-lang="en">Insects are after the pie. Defend the table with what the kitchen has.</p>
-        <div class="links">
-          <a href="/biteback/support/?lang=tr" data-lang="tr">Destek</a>
-          <a href="/biteback/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
-          <a href="/biteback/support/?lang=en" data-lang="en">Support</a>
-          <a href="/biteback/privacy/?lang=en" data-lang="en">Privacy Policy</a>
-        </div>
+  <section class="world w-goal" id="goalpong">
+    <div class="wide pair flip">
+      <div class="say">
+        <p class="state">Coming to the App Store and Google Play</p>
+        <h2 lang="en">Goal Pong</h2>
+        <p class="lead">Drag your keeper with a finger, guard your goal and score in theirs. Matches are short and speed up as you play.</p>
+        <ul>
+          <li>Laser, fireball, shield: use your powers at the right moment</li>
+          <li>Play a friend or climb the league</li>
+          <li>Pick your own kit and stadium</li>
+        </ul>
+        <p class="go"><a class="more" href="/goalpong/support/?lang=en">Support</a><a class="more" href="/goalpong/privacy/?lang=en">Privacy</a></p>
       </div>
-    </article>
-    <article class="app">
-      <img src="/assets/goalpong-icon.png" alt="">
-      <div>
-        <h2>Goal Pong: Arcade Soccer</h2>
-        <p data-lang="tr">Kalecini sürükle, kaleni koru, rakip kaleye gol at.</p>
-        <p data-lang="en">Drag your keeper, guard your goal, score in theirs.</p>
-        <div class="links">
-          <a href="/goalpong/support/?lang=tr" data-lang="tr">Destek</a>
-          <a href="/goalpong/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
-          <a href="/goalpong/support/?lang=en" data-lang="en">Support</a>
-          <a href="/goalpong/privacy/?lang=en" data-lang="en">Privacy Policy</a>
-        </div>
-      </div>
-    </article>
-    <article class="app">
-      <img src="/hearish/icon.png" alt="">
-      <div>
-        <h2>Hearish: Perfect Pitch Game</h2>
-        <p data-lang="tr">Bir nota duy, sonra aynısını bul. Kulağın ne kadar iyi?</p>
-        <p data-lang="en">Hear a note, then find it again. How good is your ear?</p>
-        <div class="links">
-          <a href="/hearish/support/?lang=tr" data-lang="tr">Destek</a>
-          <a href="/hearish/privacy/?lang=tr" data-lang="tr">Gizlilik Politikası</a>
-          <a href="/hearish/support/?lang=en" data-lang="en">Support</a>
-          <a href="/hearish/privacy/?lang=en" data-lang="en">Privacy Policy</a>
-        </div>
-      </div>
-    </article>
-    <article class="app">
-      <img src="/assets/walletmon-icon.png" alt="">
-      <div>
-        <h2>WalletMon</h2>
-        <p data-lang="tr">Gelirini, giderini ve birikimini tek yerde gör.</p>
-        <p data-lang="en">See your income, spending and savings in one place.</p>
-        <div class="links">
-          <a href="https://walletmon.app/" data-lang="tr">walletmon.app</a>
-          <a href="https://walletmon.app/en/" data-lang="en">walletmon.app</a>
-        </div>
-      </div>
-    </article>
-  </div>
+      <figure class="show rise"><video class="screen" muted loop playsinline preload="none" width="886" height="1920" poster="/assets/film/goalpong-en.jpg" src="/assets/film/goalpong-en.mp4" aria-label="A match in Goal Pong"></video></figure>
+    </div>
+    <div class="line" aria-hidden="true"><img class="ball" src="/assets/img/top.png" width="64" height="64" alt=""></div>
+  </section>
 
-  <footer>
-    <p data-lang="tr">İletişim: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a></p>
-    <p data-lang="en">Contact: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a></p>
-  </footer>
+  <section class="world w-bite" id="bitesiege">
+    <div class="wide pair">
+      <div class="say">
+        <p class="state">Coming to the App Store and Google Play</p>
+        <h2 lang="en">Bite Siege</h2>
+        <p class="lead">Insects are after the pie. Defend the table with what the kitchen has: salt, straws, lemonade, a swatter.</p>
+        <ul>
+          <li>60 levels: a picnic by day, a street lamp at night, the beach</li>
+          <li>Live duels with a friend, on equal cards</li>
+          <li>No ad ever interrupts a fight</li>
+        </ul>
+        <p class="go"><a class="more" href="/biteback/support/?lang=en">Support</a><a class="more" href="/biteback/privacy/?lang=en">Privacy</a></p>
+      </div>
+      <figure class="show rise"><video class="screen" muted loop playsinline preload="none" width="886" height="1920" poster="/assets/film/biteback-en.jpg" src="/assets/film/biteback-en.mp4" aria-label="A fight in Bite Siege"></video></figure>
+    </div>
+    <canvas class="ant" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="world w-hear" id="hearish">
+    <div class="wide pair flip">
+      <div class="say">
+        <p class="state">Coming to the App Store</p>
+        <h2 lang="en">Hearish</h2>
+        <p class="lead">You hear a note, then it goes silent. Can you find it again from memory? Try one right here.</p>
+        <ul>
+          <li>Five notes a day, the same for the whole world</li>
+          <li>Find them with a finger or with your voice</li>
+          <li>No ads, no account</li>
+        </ul>
+        <p class="go"><a class="more" href="/hearish/support/?lang=en">Support</a><a class="more" href="/hearish/privacy/?lang=en">Privacy</a></p>
+      </div>
+      <div class="show note" hidden
+        data-start="A note will play. Turn your sound up a little."
+        data-listen="Listen…" data-find="Drag the string up and down to find the same sound."
+        data-play="Play the note" data-lock="That's it" data-again="Try another"
+        data-low="cents low" data-high="cents high" data-exact="Spot on">
+        <p class="score" aria-live="polite"></p>
+        <div class="field" role="slider" tabindex="-1" aria-label="Pitch" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1200" aria-valuenow="600"><canvas></canvas></div>
+        <button class="btn copper" type="button">Play the note</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="help wide" id="support">
+    <h2>Support</h2>
+    <p class="lead">Something wrong, or an idea? Write to us, we read it: <a href="mailto:walletmonapp@yandex.com">walletmonapp@yandex.com</a></p>
+    <ul class="rows">
+      <li><img src="/assets/walletmon-icon.png" width="48" height="48" alt=""><b lang="en">WalletMon</b><span><a href="https://walletmon.app/support/?lang=en">Support</a><a href="https://walletmon.app/privacy/?lang=en">Privacy</a><a href="https://walletmon.app/terms/?lang=en">Terms</a></span></li>
+      <li><img src="/assets/goalpong-icon.png" width="48" height="48" alt=""><b lang="en">Goal Pong</b><span><a href="/goalpong/support/?lang=en">Support</a><a href="/goalpong/privacy/?lang=en">Privacy</a></span></li>
+      <li><img src="/assets/biteback-icon.png" width="48" height="48" alt=""><b lang="en">Bite Siege</b><span><a href="/biteback/support/?lang=en">Support</a><a href="/biteback/privacy/?lang=en">Privacy</a><a href="/biteback/terms/?lang=en">Terms</a></span></li>
+      <li><img src="/hearish/icon.png" width="48" height="48" alt=""><b lang="en">Hearish</b><span><a href="/hearish/support/?lang=en">Support</a><a href="/hearish/privacy/?lang=en">Privacy</a></span></li>
+    </ul>
+  </section>
 </main>
-<script>
-  // Shows the visitor's language: ?lang=en / ?lang=tr, else the browser's.
-  (function () {
-    var lang = new URLSearchParams(location.search).get('lang') || (navigator.language || '').slice(0, 2);
-    document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
-  })();
-</script>
+<footer class="wide foot"><span lang="en">© 2026 Torkis Studio</span></footer>
+<script src="/assets/studio.js" defer></script>
 </body>
 </html>
