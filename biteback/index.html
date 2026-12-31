@@ -18,7 +18,7 @@
     .invite { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 18px; margin: 28px 0; }
     .room { font-size: 52px; font-weight: 800; letter-spacing: .12em; color: var(--gold); line-height: 1.2; user-select: all; }
     .steps { text-align: start; display: inline-block; margin: 8px 0 0; padding-inline-start: 22px; }
-    .store { display: inline-block; margin: 6px; padding: 13px 22px; border-radius: 14px; background: var(--accent); color: #06130b; font-weight: 700; text-decoration: none; }
+    .store { display: inline-block; margin: 6px; padding: 13px 22px; border-radius: 14px; background: var(--ink, var(--accent)); color: var(--paper, #06130b); font-weight: 700; text-decoration: none; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -34,37 +34,37 @@
       <div class="room" id="room" dir="ltr"></div>
       <ol class="steps"><li id="one"></li><li><span id="two"></span> <strong id="way"></strong></li></ol>
     </div>
-    <p id="soon" class="meta"></p>
     <p id="stores" hidden>
       <a class="store" id="apple" href="https://apps.apple.com/app/id6850617563">App Store</a>
       <a class="store" id="google" href="https://play.google.com/store/apps/details?id=com.torkis.biteback">Google Play</a>
     </p>
+    <p id="soon" class="meta"></p>
     <footer><a id="support" href="support/"></a> · <a id="privacy" href="privacy/"></a> · <a id="terms" href="terms/"></a></footer>
   </section>
 </main>
 <script>
   // The game sends this page with an invitation: ?oda=12345 shows the room's number. Only digits are taken from the address.
   (function () {
-    // Turn to true on the day the game is out in both stores: the buttons take the place of "coming soon".
-    var OUT = false;
+    // Out in the App Store since 2026-12-31. Turn GOOGLE to true on the day the game is out in Google Play, too.
+    var APPLE = true, GOOGLE = false;
     var words = {
-      en: ["Your friend is waiting in room", "Get the game and open it.", "Then tap:", "Coming soon to the App Store and Google Play.", "Insects are after the pie. Defend the table with what the kitchen has.", "Support", "Privacy", "Terms", "Play a Friend › Enter a Room"],
-      tr: ["Arkadaşın seni bu odada bekliyor", "Oyunu indir ve aç.", "Sonra şuna dokun:", "Yakında App Store ve Google Play'de.", "Böcekler turtanın peşinde. Masayı mutfakta ne varsa onunla savun.", "Destek", "Gizlilik", "Koşullar", "Karşılıklı Oyna › Odaya Gir"],
-      de: ["Dein Freund wartet in Raum", "Lade das Spiel und öffne es.", "Tippe dann auf:", "Bald im App Store und bei Google Play.", "Insekten wollen den Kuchen. Verteidige den Tisch mit allem, was die Küche hergibt.", "Hilfe", "Datenschutz", "Bedingungen", "Gegen Freunde › Raum betreten"],
-      es: ["Tu amigo te espera en la sala", "Descarga el juego y ábrelo.", "Luego toca:", "Muy pronto en App Store y Google Play.", "Los insectos van a por la tarta. Defiende la mesa con lo que hay en la cocina.", "Ayuda", "Privacidad", "Condiciones", "Retar a un amigo › Unirse a sala"],
-      fr: ["Ton ami t’attend dans la salle", "Installe le jeu et ouvre-le.", "Puis touche :", "Bientôt sur l’App Store et Google Play.", "Les insectes veulent la tarte. Défends la table avec ce que la cuisine offre.", "Aide", "Confidentialité", "Conditions", "Défier un ami › Rejoindre"],
-      it: ["Il tuo amico ti aspetta nella stanza", "Scarica il gioco e aprilo.", "Poi tocca:", "Presto su App Store e Google Play.", "Gli insetti vogliono la torta. Difendi la tavola con quello che c’è in cucina.", "Aiuto", "Privacy", "Condizioni", "Sfida un amico › Entra in stanza"],
-      pt: ["Seu amigo espera por você na sala", "Baixe o jogo e abra.", "Depois toque em:", "Em breve na App Store e no Google Play.", "Os insetos querem a torta. Defenda a mesa com o que há na cozinha.", "Ajuda", "Privacidade", "Termos", "Duelo com amigo › Entrar na sala"],
-      nl: ["Je vriend wacht in kamer", "Installeer het spel en open het.", "Tik daarna op:", "Binnenkort in de App Store en op Google Play.", "Insecten azen op de taart. Verdedig de tafel met wat er in de keuken ligt.", "Hulp", "Privacy", "Voorwaarden", "Tegen vrienden › Kamer ingaan"],
-      sv: ["Din vän väntar i rum", "Ladda ner spelet och öppna det.", "Tryck sedan på:", "Kommer snart till App Store och Google Play.", "Insekterna är ute efter pajen. Försvara bordet med det som finns i köket.", "Hjälp", "Integritet", "Villkor", "Möt en vän › Gå in i ett rum"],
-      pl: ["Znajomy czeka w pokoju", "Pobierz grę i otwórz ją.", "Potem dotknij:", "Wkrótce w App Store i Google Play.", "Owady chcą ciasta. Broń stołu tym, co jest w kuchni.", "Pomoc", "Prywatność", "Warunki", "Graj ze znajomym › Wejdź do pokoju"],
-      ru: ["Друг ждёт вас в комнате", "Установите игру и откройте её.", "Затем нажмите:", "Скоро в App Store и Google Play.", "Насекомые охотятся за пирогом. Защитите стол тем, что есть на кухне.", "Помощь", "Конфиденциальность", "Условия", "Игра с другом › Войти в комнату"],
-      id: ["Temanmu menunggu di ruang", "Pasang game dan buka.", "Lalu ketuk:", "Segera hadir di App Store dan Google Play.", "Serangga mengincar pai. Pertahankan meja dengan isi dapur.", "Bantuan", "Privasi", "Ketentuan", "Lawan Teman › Masuk Ruang"],
-      ja: ["友だちがこの部屋で待っています", "ゲームを入れて開きます。", "次の順にタップ：", "App StoreとGoogle Playで近日公開。", "虫たちがパイを狙っています。台所の道具で食卓を守りましょう。", "サポート", "プライバシー", "利用規約", "友だちと対戦 › ルームに入る"],
-      ko: ["친구가 이 방에서 기다리고 있어요", "게임을 설치하고 여세요.", "그다음 누르세요:", "App Store와 Google Play에 곧 출시돼요.", "벌레들이 파이를 노려요. 주방 도구로 식탁을 지키세요.", "지원", "개인정보", "약관", "친구와 대결 › 방 입장"],
-      zh: ["好友正在这个房间等你", "安装并打开游戏。", "然后依次点击：", "即将登陆 App Store 和 Google Play。", "虫子盯上了馅饼。用厨房里的东西守住餐桌。", "支持", "隐私", "条款", "好友对战 › 加入房间"],
-      ar: ["صديقك ينتظرك في الغرفة", "ثبّت اللعبة وافتحها.", "ثم اضغط:", "قريبًا على App Store وGoogle Play.", "الحشرات تريد الفطيرة. دافع عن الطاولة بأدوات المطبخ.", "الدعم", "الخصوصية", "الشروط", "العب ضد صديق › ادخل غرفة"],
-      hi: ["आपका दोस्त इस रूम में इंतज़ार कर रहा है", "गेम इंस्टॉल करके खोलें।", "फिर दबाएँ:", "App Store और Google Play पर जल्द आ रहा है।", "कीड़े पाई के पीछे हैं। रसोई की चीज़ों से मेज़ बचाएँ।", "मदद", "गोपनीयता", "शर्तें", "दोस्त से खेलें › रूम में जाएँ"]
+      en: ["Your friend is waiting in room", "Get the game and open it.", "Then tap:", "Coming soon to Google Play.", "Insects are after the pie. Defend the table with what the kitchen has.", "Support", "Privacy", "Terms", "Play a Friend › Enter a Room"],
+      tr: ["Arkadaşın seni bu odada bekliyor", "Oyunu indir ve aç.", "Sonra şuna dokun:", "Yakında Google Play'de.", "Böcekler turtanın peşinde. Masayı mutfakta ne varsa onunla savun.", "Destek", "Gizlilik", "Koşullar", "Karşılıklı Oyna › Odaya Gir"],
+      de: ["Dein Freund wartet in Raum", "Lade das Spiel und öffne es.", "Tippe dann auf:", "Bald bei Google Play.", "Insekten wollen den Kuchen. Verteidige den Tisch mit allem, was die Küche hergibt.", "Hilfe", "Datenschutz", "Bedingungen", "Gegen Freunde › Raum betreten"],
+      es: ["Tu amigo te espera en la sala", "Descarga el juego y ábrelo.", "Luego toca:", "Muy pronto en Google Play.", "Los insectos van a por la tarta. Defiende la mesa con lo que hay en la cocina.", "Ayuda", "Privacidad", "Condiciones", "Retar a un amigo › Unirse a sala"],
+      fr: ["Ton ami t’attend dans la salle", "Installe le jeu et ouvre-le.", "Puis touche :", "Bientôt sur Google Play.", "Les insectes veulent la tarte. Défends la table avec ce que la cuisine offre.", "Aide", "Confidentialité", "Conditions", "Défier un ami › Rejoindre"],
+      it: ["Il tuo amico ti aspetta nella stanza", "Scarica il gioco e aprilo.", "Poi tocca:", "Presto su Google Play.", "Gli insetti vogliono la torta. Difendi la tavola con quello che c’è in cucina.", "Aiuto", "Privacy", "Condizioni", "Sfida un amico › Entra in stanza"],
+      pt: ["Seu amigo espera por você na sala", "Baixe o jogo e abra.", "Depois toque em:", "Em breve no Google Play.", "Os insetos querem a torta. Defenda a mesa com o que há na cozinha.", "Ajuda", "Privacidade", "Termos", "Duelo com amigo › Entrar na sala"],
+      nl: ["Je vriend wacht in kamer", "Installeer het spel en open het.", "Tik daarna op:", "Binnenkort op Google Play.", "Insecten azen op de taart. Verdedig de tafel met wat er in de keuken ligt.", "Hulp", "Privacy", "Voorwaarden", "Tegen vrienden › Kamer ingaan"],
+      sv: ["Din vän väntar i rum", "Ladda ner spelet och öppna det.", "Tryck sedan på:", "Kommer snart till Google Play.", "Insekterna är ute efter pajen. Försvara bordet med det som finns i köket.", "Hjälp", "Integritet", "Villkor", "Möt en vän › Gå in i ett rum"],
+      pl: ["Znajomy czeka w pokoju", "Pobierz grę i otwórz ją.", "Potem dotknij:", "Wkrótce w Google Play.", "Owady chcą ciasta. Broń stołu tym, co jest w kuchni.", "Pomoc", "Prywatność", "Warunki", "Graj ze znajomym › Wejdź do pokoju"],
+      ru: ["Друг ждёт вас в комнате", "Установите игру и откройте её.", "Затем нажмите:", "Скоро в Google Play.", "Насекомые охотятся за пирогом. Защитите стол тем, что есть на кухне.", "Помощь", "Конфиденциальность", "Условия", "Игра с другом › Войти в комнату"],
+      id: ["Temanmu menunggu di ruang", "Pasang game dan buka.", "Lalu ketuk:", "Segera hadir di Google Play.", "Serangga mengincar pai. Pertahankan meja dengan isi dapur.", "Bantuan", "Privasi", "Ketentuan", "Lawan Teman › Masuk Ruang"],
+      ja: ["友だちがこの部屋で待っています", "ゲームを入れて開きます。", "次の順にタップ：", "Google Playで近日公開。", "虫たちがパイを狙っています。台所の道具で食卓を守りましょう。", "サポート", "プライバシー", "利用規約", "友だちと対戦 › ルームに入る"],
+      ko: ["친구가 이 방에서 기다리고 있어요", "게임을 설치하고 여세요.", "그다음 누르세요:", "Google Play에 곧 출시돼요.", "벌레들이 파이를 노려요. 주방 도구로 식탁을 지키세요.", "지원", "개인정보", "약관", "친구와 대결 › 방 입장"],
+      zh: ["好友正在这个房间等你", "安装并打开游戏。", "然后依次点击：", "即将登陆 Google Play。", "虫子盯上了馅饼。用厨房里的东西守住餐桌。", "支持", "隐私", "条款", "好友对战 › 加入房间"],
+      ar: ["صديقك ينتظرك في الغرفة", "ثبّت اللعبة وافتحها.", "ثم اضغط:", "قريبًا على Google Play.", "الحشرات تريد الفطيرة. دافع عن الطاولة بأدوات المطبخ.", "الدعم", "الخصوصية", "الشروط", "العب ضد صديق › ادخل غرفة"],
+      hi: ["आपका दोस्त इस रूम में इंतज़ार कर रहा है", "गेम इंस्टॉल करके खोलें।", "फिर दबाएँ:", "Google Play पर जल्द आ रहा है।", "कीड़े पाई के पीछे हैं। रसोई की चीज़ों से मेज़ बचाएँ।", "मदद", "गोपनीयता", "शर्तें", "दोस्त से खेलें › रूम में जाएँ"]
     };
     var ask = new URLSearchParams(location.search), code = (ask.get('lang') || navigator.language || 'en').slice(0, 2).toLowerCase();
     if (!words[code]) code = 'en';
@@ -76,11 +76,12 @@
     ['support', 'privacy', 'terms'].forEach(function (id) { document.getElementById(id).href += '?lang=' + code; });
     var room = (ask.get('oda') || '').replace(/[^0-9]/g, '').slice(0, 6);
     if (room) { put('room', room); document.getElementById('invite').hidden = false; }
-    document.getElementById('stores').hidden = !OUT;
-    document.getElementById('soon').hidden = OUT;
     // on a phone only its own store
-    if (/android/i.test(navigator.userAgent)) document.getElementById('apple').hidden = true;
-    else if (/iphone|ipad/i.test(navigator.userAgent)) document.getElementById('google').hidden = true;
+    var android = /android/i.test(navigator.userAgent), iphone = /iphone|ipad/i.test(navigator.userAgent);
+    document.getElementById('apple').hidden = !APPLE || android;
+    document.getElementById('google').hidden = !GOOGLE || iphone;
+    document.getElementById('stores').hidden = false;
+    document.getElementById('soon').hidden = GOOGLE || iphone;
   })();
 </script>
 </body>
