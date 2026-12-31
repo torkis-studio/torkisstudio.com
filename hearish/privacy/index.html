@@ -26,7 +26,7 @@
     <ul>
       <li>Hesap açman gerekmez. Ad, e-posta ya da telefon numarası istemeyiz.</li>
       <li>Sesin yalnız iPhone'unda ölçülür; kaydedilmez, saklanmaz ve hiçbir yere gönderilmez.</li>
-      <li>Reklam yok, uygulamalar arası takip yok.</li>
+      <li>Uygulamada reklam yok. Facebook ve Instagram'daki kendi reklamlarımızın işe yarayıp yaramadığını Meta ile ölçeriz; reklam tanımlayıcın yalnız izin verirsen kullanılır.</li>
       <li>İlerlemen ve günün puanı, adsız ve rastgele bir kimlikle saklanır.</li>
       <li>Kullanım istatistiklerini ve çökme raporlarını <em>Ayarlar</em>'dan kapatabilir, verilerini aynı yerden silebilirsin.</li>
       <li>Verilerini satmayız.</li>
@@ -44,9 +44,11 @@
     <h3>Satın almalar (Apple, RevenueCat)</h3>
     <p>Ödemeyi Apple alır; kart bilgilerini görmeyiz. Premium'un açık olup olmadığını bilmek için satın aldığın ürün, tarihi, ülken, cihaz ve sistem bilgisi ile rastgele kimliğin, hizmet sağlayıcımız RevenueCat tarafından işlenir.</p>
     <h3>Reklamımızdan geldiysen (Apple AdServices)</h3>
-    <p>Uygulamayı App Store'daki bir reklamımızdan indirdiysen, Apple hangi reklam kampanyası olduğunu RevenueCat üzerinden bize bildirebilir. Bunu yalnız kendi reklamlarımızın işe yarayıp yaramadığını görmek için kullanırız; seni başka uygulamalarda ya da sitelerde izlemeyiz.</p>
+    <p>Uygulamayı App Store'daki bir reklamımızdan indirdiysen, Apple hangi reklam kampanyası olduğunu RevenueCat üzerinden bize bildirebilir. Bunu, kendi reklamlarımızın işe yarayıp yaramadığını görmek ve o reklama uygun satın alma seçeneklerini göstermek için kullanırız.</p>
+    <h3>Facebook ve Instagram reklamlarımızı ölçmek (Meta)</h3>
+    <p>Uygulamanın App Store sürümünde Meta'nın yazılımı bulunur. Meta'ya şunlar gider: uygulamanın kurulduğu ve açıldığı, ilk adımların ve ilk günlük oyunun bittiği, satın almaya başlandığı; deneme, satın alma ve yenileme olursa ürünü ve tutarı (bunu RevenueCat iletir); cihaz ve sistem bilgisi, IP adresi ve bu kuruluma ait rastgele bir kimlik. Oyun sonuçların, sesin ve oyuncu kimliğin gitmez. iPhone'unun reklam tanımlayıcısı yalnız Apple'ın sorduğu soruya “İzin Ver” dersen eklenir; izin vermezsen oyun aynı çalışır. AEA'da, Birleşik Krallık'ta ve İsviçre'de izin vermezsen bu yazılım hiç başlamaz. Meta bu bilgileri, hangi reklamımızın kime ulaştığını bize toplu olarak bildirmek ve reklamlarını iyileştirmek için kullanır. İzni telefonunda <em>Ayarlar → Gizlilik ve Güvenlik → İzleme</em>'den geri alabilir, oyunda <em>Ayarlar → Anonim kullanım istatistiği paylaş</em>'ı kapatarak bu ölçümü tümüyle durdurabilirsin.</p>
     <h3>Kullanım istatistikleri (Google Analytics for Firebase)</h3>
-    <p>Oyunu geliştirmek için açılan ekranları, basılan düğmeleri, oynanan oyunları ve sonuçlarını, dili, premium durumunu, cihaz ve sistem bilgisini ve IP adresinden türetilen yaklaşık konumu ölçeriz. Reklam kimliği kullanılmaz, reklam amaçlı kullanım kapalıdır.</p>
+    <p>Oyunu geliştirmek için açılan ekranları, basılan düğmeleri, oynanan oyunları ve sonuçlarını, dili, premium durumunu, cihaz ve sistem bilgisini ve IP adresinden türetilen yaklaşık konumu ölçeriz. Google bu verileri reklam için kullanmaz; reklam amaçlı kullanım kapalıdır.</p>
     <h3>Çökme raporları (Firebase Crashlytics)</h3>
     <p>Uygulama çökerse cihaz modeli, sistem ve uygulama sürümü, bu kuruluma ait rastgele bir kimlik ve hatanın olduğu yer gönderilir.</p>
     <h3>Güvenlik (Firebase App Check, Apple App Attest)</h3>
@@ -59,17 +61,19 @@
     <ul>
       <li>Oyunu çalıştırmak, ilerlemeni saklamak, satın aldığını açmak: istediğin hizmeti sunmak (GDPR m. 6/1-b; KVKK m. 5/2-c).</li>
       <li>Hataları bulmak, oyunu geliştirmek ve kötüye kullanımı önlemek: meşru menfaat (GDPR m. 6/1-f; KVKK m. 5/2-f). İstatistik ve çökme raporları Ayarlar'dan kapatılabilir.</li>
+      <li>Reklamlarımızı ölçmek: AEA, Birleşik Krallık ve İsviçre'de yalnız verdiğin izin (GDPR m. 6/1-a), başka yerlerde meşru menfaat; reklam tanımlayıcısı her yerde yalnız izninle (KVKK m. 5/1).</li>
       <li>Mikrofon ve bildirim: telefonunda verdiğin izin; istediğin zaman telefonunun ayarlarından geri alabilirsin.</li>
       <li>Sorularını yanıtlamak: meşru menfaat.</li>
     </ul>
     <h2>4. Kimlerle paylaşılır, nerede tutulur</h2>
-    <p>Veriler bizim adımıza Google (Firebase) ve RevenueCat, ödemede ise Apple tarafından işlenir ve Türkiye ile AEA dışındaki sunucularda, ABD dahil, tutulabilir. Ayrıntılar: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>. Verileri başka kimseyle paylaşmayız; yasal zorunluluklar saklıdır.</p>
+    <p>Veriler bizim adımıza Google (Firebase) ve RevenueCat, reklam ölçümünde Meta (kısmen kendi adına), ödemede ise Apple tarafından işlenir ve Türkiye ile AEA dışındaki sunucularda, ABD dahil, tutulabilir. Ayrıntılar: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://www.facebook.com/privacy/policy/">Meta</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>. Verileri başka kimseyle paylaşmayız; yasal zorunluluklar saklıdır.</p>
     <h2>5. Saklama süreleri</h2>
     <ul>
       <li>Oyuncu kimliği ve ilerleme: sen silene kadar.</li>
       <li>Günün puanı: günün listesinde kalır. Verilerini silersen puan, artık kimseye ait olmayan bir numaranın altında yalnız bir sayı olarak kalır.</li>
       <li>Kullanım istatistikleri: en fazla 14 ay.</li>
       <li>Çökme raporları: 90 gün.</li>
+      <li>Reklam ölçümü: Meta'nın kendi politikasındaki süre boyunca.</li>
       <li>Satın alma kayıtları: aboneliğin sürdüğü ve yasanın gerektirdiği süre boyunca.</li>
       <li>E-postaların: konu kapandıktan sonra en fazla 1 yıl.</li>
     </ul>
@@ -94,7 +98,7 @@
     <ul>
       <li>No account is needed. We never ask for your name, email or phone number.</li>
       <li>Your voice is measured on your iPhone only; it is not recorded, stored or sent anywhere.</li>
-      <li>No ads, and no tracking across apps.</li>
+      <li>There are no ads in the App. With Meta we measure whether our own ads on Facebook and Instagram work; your advertising identifier is used only if you allow it.</li>
       <li>Your progress and the day's score are kept under an anonymous, random id.</li>
       <li>You can switch usage statistics and crash reports off in <em>Settings</em>, and delete your data in the same place.</li>
       <li>We never sell your data.</li>
@@ -112,9 +116,11 @@
     <h3>Purchases (Apple, RevenueCat)</h3>
     <p>Apple takes the payment; we never see your card details. To know whether Premium is open, our service provider RevenueCat processes the product you bought, its date, your country, device and system information, and your random id.</p>
     <h3>If you came from one of our ads (Apple AdServices)</h3>
-    <p>If you installed the App from one of our ads in the App Store, Apple may tell us, through RevenueCat, which campaign it was. We use this only to see whether our own ads work; we do not follow you in other apps or on websites.</p>
+    <p>If you installed the App from one of our ads in the App Store, Apple may tell us, through RevenueCat, which campaign it was. We use this to see whether our own ads work and to show purchase options that suit that ad.</p>
+    <h3>Measuring our ads on Facebook and Instagram (Meta)</h3>
+    <p>The App Store version of the App contains Meta's software. Meta receives: that the App was installed and opened, that the first steps and the first daily game were finished, that a purchase was started; if there is a trial, a purchase or a renewal, its product and amount (sent by RevenueCat); device and system information, the IP address, and a random id of this installation. Your game results, your voice and your player id are not sent. Your iPhone's advertising identifier is added only if you answer “Allow” to Apple's question; if you do not, the game works the same. In the EEA, the UK and Switzerland this software does not start at all without your permission. Meta uses this information to report to us, in total figures, which of our ads reached people, and to improve its ads. You can withdraw the permission on your phone in <em>Settings → Privacy &amp; Security → Tracking</em>, and stop this measurement altogether in the game by switching off <em>Settings → Share anonymous usage statistics</em>.</p>
     <h3>Usage statistics (Google Analytics for Firebase)</h3>
-    <p>To improve the game we measure the screens opened, buttons pressed, games played and their results, the language, the premium state, device and system information, and an approximate location derived from the IP address. No advertising id is used, and use for advertising is switched off.</p>
+    <p>To improve the game we measure the screens opened, buttons pressed, games played and their results, the language, the premium state, device and system information, and an approximate location derived from the IP address. Google does not use this data for ads; use for advertising is switched off.</p>
     <h3>Crash reports (Firebase Crashlytics)</h3>
     <p>If the App crashes, the device model, system and app version, a random id of this installation and the place of the error are sent.</p>
     <h3>Security (Firebase App Check, Apple App Attest)</h3>
@@ -127,17 +133,19 @@
     <ul>
       <li>Running the game, keeping your progress, opening what you bought: providing the service you asked for (GDPR Art. 6(1)(b); KVKK Art. 5/2-c).</li>
       <li>Finding errors, improving the game and preventing abuse: legitimate interest (GDPR Art. 6(1)(f); KVKK Art. 5/2-f). Statistics and crash reports can be switched off in Settings.</li>
+      <li>Measuring our ads: in the EEA, the UK and Switzerland only your consent (GDPR Art. 6(1)(a)), elsewhere legitimate interest; the advertising identifier only with your permission everywhere (KVKK Art. 5/1).</li>
       <li>Microphone and notifications: the permission you give on your phone, which you can withdraw at any time in the phone's settings.</li>
       <li>Answering your questions: legitimate interest.</li>
     </ul>
     <h2>4. Who receives data, and where it is kept</h2>
-    <p>Data is processed on our behalf by Google (Firebase) and RevenueCat, and by Apple for payments, and may be kept on servers outside Turkey and the EEA, including the USA. Details: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>. We share data with nobody else, except where the law requires it.</p>
+    <p>Data is processed on our behalf by Google (Firebase) and RevenueCat, by Meta for measuring ads (partly on its own behalf), and by Apple for payments, and may be kept on servers outside Turkey and the EEA, including the USA. Details: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://www.facebook.com/privacy/policy/">Meta</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>. We share data with nobody else, except where the law requires it.</p>
     <h2>5. How long we keep it</h2>
     <ul>
       <li>Player id and progress: until you delete them.</li>
       <li>The day's score: stays in that day's list. If you delete your data, it remains as a bare number under an id that no longer belongs to anybody.</li>
       <li>Usage statistics: at most 14 months.</li>
       <li>Crash reports: 90 days.</li>
+      <li>Ad measurement: as long as Meta's own policy says.</li>
       <li>Purchase records: as long as your subscription runs and the law requires.</li>
       <li>Your emails: at most 1 year after the matter is closed.</li>
     </ul>
