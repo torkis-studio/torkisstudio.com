@@ -28,7 +28,7 @@
       <ul>
         <li>Hesap açman gerekmez. Ad, e-posta ya da telefon numarası istemeyiz.</li>
         <li>İlerlemen telefonunda ve telefonunun kendi yedeğinde (iCloud, Game Center ya da Google) saklanır; bize gelmez.</li>
-        <li>Uygulama ücretsizdir ve Google AdMob reklamları gösterir. iPhone'da reklam takibi yalnızca izin verirsen yapılır.</li>
+        <li>Uygulama ücretsizdir ve Google AdMob reklamları gösterir. iPhone'da reklam takibi yalnızca izin verirsen yapılır. Facebook ve Instagram'daki kendi reklamlarımızın işe yarayıp yaramadığını Meta ile ölçeriz.</li>
         <li>Çökme raporları ve kullanım istatistikleri oyunu düzeltmek ve dengelemek içindir; reklam için kullanılmaz. İkisini de <em>Ayarlar</em>'dan kapatabilirsin.</li>
         <li>Arkadaşlarınla oynarken oyun sana rastgele bir ad verir, istersen değiştirirsin; bu adı, arkadaş listeni ve bize yazdığın mesajları oyunun içinden silebilirsin.</li>
         <li>Verilerini satmayız.</li>
@@ -53,8 +53,10 @@
     <p>Bölüm aralarında geçiş reklamları gösteririz; ödül karşılığında reklam izlemek ise her zaman senin seçimindir. Reklamları Google AdMob sunar. AdMob cihaz ve uygulama bilgilerini, IP adresinden türetilen yaklaşık konumu ve reklamlarla etkileşimini (gösterim, tıklama, izleme) işler. iPhone'da reklam kimliğini (IDFA) yalnızca iOS'un sorusuna izin verirsen işler; vermezsen reklamlar yine gösterilir ama sana özel seçilmez. Android'de Android reklam kimliğini işler; bu kimliği telefonunun <em>Ayarlar → Gizlilik → Reklamlar</em> bölümünden sıfırlayabilir ya da silebilirsin. AEA, Birleşik Krallık ve İsviçre'de ilk reklamdan önce Google'ın onay formu gösterilir; seçimini oyunun <em>Ayarlar → Reklam tercihleri</em> satırından değiştirebilirsin.</p>
     <h3>Çökme raporları (Firebase Crashlytics)</h3>
     <p>Oyun çökerse ya da hata verirse cihaz modeli, sistem sürümü, uygulama sürümü, bu kuruluma ait rastgele bir kimlik, hatanın olduğu yer ve ondan önceki son oyun adımları (ör. “bölüm 7 başladı”) Google Firebase'e gönderilir.</p>
+    <h3 id="olcum">Facebook ve Instagram reklamlarımızı ölçmek (Meta)</h3>
+    <p>Oyunun iPhone'daki App Store sürümünde Meta'nın yazılımı bulunur. Meta'ya yalnız şunlar gider: oyunun kurulduğu ve açıldığı, dersin bittiği, 5. bölümün kazanıldığı, bir satın alma olduysa tutarı ve para birimi; yanında cihaz ve sistem bilgisi, IP adresi ve bu kuruluma ait rastgele bir kimlik. Oyuncu adın, arkadaşların, mesajların ve diğer oyun sonuçların gitmez. iPhone'unun reklam kimliği yalnız Apple'ın sorusuna “İzin Ver” dersen eklenir; izin vermezsen oyun aynı çalışır. AEA'da, Birleşik Krallık'ta ve İsviçre'de izin vermezsen bu yazılım hiç başlamaz. Meta bu bilgileri, reklamlarımızın işe yarayıp yaramadığını bize toplu sayılarla bildirmek ve reklamlarını iyileştirmek için kullanır. İzni telefonunda <em>Ayarlar → Gizlilik ve Güvenlik → İzleme</em>'den geri alabilir, ölçümü oyunda <em>Ayarlar → Hata raporu ve istatistik</em> ile tamamen kapatabilirsin.</p>
     <h3>Kullanım istatistikleri (Google Analytics for Firebase)</h3>
-    <p>Oyunu geliştirmek ve bölümlerin zorluğunu ayarlamak için oyundaki kullanımını ölçeriz: açılan ekranlar, basılan düğmeler, dersin adımları, oynanan bölümler ve sonuçları, süreler, seçilen aletler, atölye, gösterilen reklamlar ve satın almalar. iPhone'da, uygulamayı bir App Store reklamından yüklediysen hangi reklam kampanyası olduğunu Apple'dan öğreniriz; bu bilgi seni tanıtmaz. Google bunun için bu kuruluma ait bir kimliği, cihaz modelini, sistem sürümünü, dili, ülkeyi ve IP adresinden türetilen yaklaşık konumu işler. Bu veriler reklam için kullanılmaz.</p>
+    <p>Oyunu geliştirmek ve bölümlerin zorluğunu ayarlamak için oyundaki kullanımını ölçeriz: açılan ekranlar, basılan düğmeler, dersin adımları, oynanan bölümler ve sonuçları, süreler, seçilen ve konan aletler, bunların verdiği hasar, karşına çıkan böcekler, yaptığın hamleler, oyundan hangi ekranda çıktığın, karşılıklı maçların sayısı ve sonucu, atölye, gösterilen reklamlar ve satın almalar. iPhone'da, uygulamayı bir App Store reklamından yüklediysen hangi reklam kampanyası olduğunu Apple'dan öğreniriz; bu bilgi seni tanıtmaz. Google bunun için bu kuruluma ait bir kimliği, cihaz modelini, sistem sürümünü, dili, ülkeyi ve IP adresinden türetilen yaklaşık konumu işler. Bu veriler reklam için kullanılmaz.</p>
     <h3>Bize yazarsan</h3>
     <p>Oyunun içinden (<em>Ayarlar → Yardım ve İletişim</em>) yazdığın mesaj, seçtiğin konu, telefonunun modeli, sistem ve oyun sürümü, dilin, bölümün, varsa satın alma durumun ve son gösterilen reklamın kimliği Google Firebase'deki veritabanımıza, telefonunun adsız ve rastgele kimliğiyle kaydedilir. Cevabımız da oraya yazılır ve oyunda görünür; mesajları senden ve bizden başka kimse okuyamaz. Adını, adresini ya da bir şifreni yazmamanı rica ederiz. Hepsini aynı ekrandaki <em>Mesajları Sil</em> ile istediğin an silebilirsin. E-posta yazarsan adresini yalnızca sana yanıt vermek için kullanırız. Mesajların reklam için kullanılmaz.</p>
 
@@ -65,11 +67,12 @@
       <li>Gelirimizi ve aboneliklerin durumunu izlemek (iPhone'daki satın alma kayıtları): meşru menfaat (GDPR m. 6/1-f; KVKK m. 5/2-f).</li>
       <li>Bildirim göndermek: telefonunda verdiğin izin (GDPR m. 6/1-a; KVKK m. 5/1).</li>
       <li>Reklam göstermek: kişiselleştirilmiş reklamlar için açık rızan (GDPR m. 6/1-a; KVKK m. 5/1); diğerleri için uygulamayı ücretsiz sunma meşru menfaatimiz.</li>
+      <li>Facebook ve Instagram reklamlarımızı ölçmek: AEA, Birleşik Krallık ve İsviçre'de yalnız verdiğin izin (GDPR m. 6/1-a), başka yerlerde meşru menfaat; reklam kimliği her yerde yalnız izninle (KVKK m. 5/1).</li>
       <li>Sorularını yanıtlamak: meşru menfaat.</li>
     </ul>
 
     <h2>4. Kimlerle paylaşılır, nerede tutulur</h2>
-    <p>Veriler Google (AdMob, Firebase, Google Play) ve iPhone'da Apple (App Store, Game Center, iCloud) ile RevenueCat (satın alma kayıtları) tarafından işlenir ve Türkiye ile AEA dışındaki sunucularda, ABD dahil, tutulabilir; Google bu aktarımlar için AB'nin standart sözleşme hükümlerine ve AB–ABD Veri Gizliliği Çerçevesi'ne dayanır. Ayrıntılar: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> ve <a href="https://policies.google.com/technologies/partner-sites">Google'ın iş ortağı uygulamalardaki verileri kullanımı</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat Gizlilik Politikası</a>. Yasa zorunlu kılmadıkça başka kimseyle paylaşmayız.</p>
+    <p>Veriler Google (AdMob, Firebase, Google Play) ve iPhone'da Apple (App Store, Game Center, iCloud) ile RevenueCat (satın alma kayıtları) ve Meta (reklam ölçümü, kısmen kendi adına) tarafından işlenir ve Türkiye ile AEA dışındaki sunucularda, ABD dahil, tutulabilir; Google bu aktarımlar için AB'nin standart sözleşme hükümlerine ve AB–ABD Veri Gizliliği Çerçevesi'ne dayanır. Ayrıntılar: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> ve <a href="https://policies.google.com/technologies/partner-sites">Google'ın iş ortağı uygulamalardaki verileri kullanımı</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat Gizlilik Politikası</a>, <a href="https://www.facebook.com/privacy/policy/">Meta Gizlilik Politikası</a>. Yasa zorunlu kılmadıkça başka kimseyle paylaşmayız.</p>
 
     <h2>5. Saklama süreleri</h2>
     <ul>
@@ -79,7 +82,7 @@
       <li>Karşılıklı oyunun rastgele oyuncu kimliği: karşılıklı oyun sunulduğu sürece. Adına ya da e-postana bağlı değildir.</li>
       <li>Adın, arkadaşların ve bildirim adresin: sen silene kadar.</li>
       <li>Maça çağırmalar: cevaplanınca ya da vazgeçilince silinir; kalan olursa bir sonraki çağrıya kadar.</li>
-      <li>Reklam verileri: Google'ın kendi süreleri.</li>
+      <li>Reklam verileri ve reklam ölçümü: Google'ın ve Meta'nın kendi süreleri.</li>
       <li>Oyundan yazdığın mesajlar: sen silene kadar, en fazla konu kapandıktan 1 yıl sonraya kadar.</li>
       <li>E-postaların: konu kapandıktan sonra en fazla 1 yıl.</li>
     </ul>
@@ -108,7 +111,7 @@
       <ul>
         <li>No account is needed. We never ask for your name, email or phone number.</li>
         <li>Your progress is kept on your phone and in your phone's own backup (iCloud, Game Center or Google); it is not sent to us.</li>
-        <li>The App is free and shows Google AdMob ads. On iPhone, ad tracking happens only if you allow it.</li>
+        <li>The App is free and shows Google AdMob ads. On iPhone, ad tracking happens only if you allow it. With Meta we measure whether our own ads on Facebook and Instagram work.</li>
         <li>Crash reports and usage statistics help us fix and balance the game; they are never used for ads. You can switch both off in <em>Settings</em>.</li>
         <li>To play with friends the game gives you a random name, which you can change; you can delete that name, your friends and the messages you wrote to us inside the game.</li>
         <li>We never sell your data.</li>
@@ -133,8 +136,10 @@
     <p>We show interstitial ads between levels; watching an ad for a reward is always your choice. The ads are served by Google AdMob, which processes device and app information, approximate location derived from your IP address, and your interaction with ads (impressions, clicks, views). On iPhone it processes the advertising identifier (IDFA) only if you allow it when iOS asks; if you don't, ads are still shown but not personalised. On Android it processes the Android advertising ID, which you can reset or delete in your phone under <em>Settings → Privacy → Ads</em>. In the EEA, the UK and Switzerland, Google's consent form comes before the first ad; you can change your choice in the game under <em>Settings → Ad choices</em>.</p>
     <h3>Crash reports (Firebase Crashlytics)</h3>
     <p>If the game crashes or runs into an error, your device model, system version, App version, a random ID of this installation, where the error happened and the last game steps before it (e.g. “level 7 started”) are sent to Google Firebase.</p>
+    <h3 id="measuring">Measuring our ads on Facebook and Instagram (Meta)</h3>
+    <p>The App Store version of the game for iPhone contains Meta's software. Meta receives only this: that the game was installed and opened, that the lesson was finished, that level 5 was won and, if something was bought, its amount and currency; along with device and system information, the IP address and a random ID of this installation. Your player name, your friends, your messages and your other results are not sent. Your iPhone's advertising identifier is added only if you answer “Allow” to Apple's question; if you do not, the game plays the same. In the EEA, the UK and Switzerland this software does not start at all without your permission. Meta uses this information to tell us, in total figures, whether our ads work, and to improve its ads. You can withdraw the permission on your phone in <em>Settings → Privacy &amp; Security → Tracking</em>, and switch the measuring off altogether in the game under <em>Settings → Error reports and statistics</em>.</p>
     <h3>Usage statistics (Google Analytics for Firebase)</h3>
-    <p>To improve the game and tune the levels we measure how it is used: screens opened, buttons pressed, steps of the lesson, levels played and their results, times, tools chosen, the workshop, ads shown and purchases. On iPhone, if you installed the App from an App Store ad, Apple tells us which ad campaign it was; this does not identify you. For this Google processes an ID of this installation, your device model, system version, language, country, and approximate location derived from your IP address. This data is not used for ads.</p>
+    <p>To improve the game and tune the levels we measure how it is used: screens opened, buttons pressed, steps of the lesson, levels played and their results, times, tools chosen and placed, the damage they do, the insects you meet, the moves you make, the screen on which you leave, the number and results of matches against others, the workshop, ads shown and purchases. On iPhone, if you installed the App from an App Store ad, Apple tells us which ad campaign it was; this does not identify you. For this Google processes an ID of this installation, your device model, system version, language, country, and approximate location derived from your IP address. This data is not used for ads.</p>
     <h3>If you write to us</h3>
     <p>A message you write inside the game (<em>Settings → Help &amp; Contact</em>), the topic you choose, your phone's model, system and game version, language, level, whether you have made a purchase, and the ID of the last ad shown are stored in our database at Google Firebase under your phone's random, anonymous ID. Our answer is written there, too, and appears in the game; nobody but you and us can read the messages. Please do not write your name, address or any password. You can delete all of it at any time with <em>Delete the Messages</em> on the same screen. If you send an email, we use your address only to answer you. Your messages are never used for ads.</p>
 
@@ -145,11 +150,12 @@
       <li>Following our revenue and the state of subscriptions (records of purchases on iPhone): legitimate interest (GDPR Art. 6(1)(f)).</li>
       <li>Sending notifications: the permission you give on your phone (GDPR Art. 6(1)(a)).</li>
       <li>Showing ads: your consent for personalised ads (GDPR Art. 6(1)(a)); our legitimate interest in offering the App for free for the rest.</li>
+      <li>Measuring our ads on Facebook and Instagram: in the EEA, the UK and Switzerland only your consent (GDPR Art. 6(1)(a)), elsewhere legitimate interest; the advertising identifier only with your permission everywhere (KVKK Art. 5/1).</li>
       <li>Answering your questions: legitimate interest.</li>
     </ul>
 
     <h2>4. Who receives it, and where it is kept</h2>
-    <p>The data is processed by Google (AdMob, Firebase, Google Play) and, on iPhone, by Apple (App Store, Game Center, iCloud) and RevenueCat (records of purchases), and may be kept on servers outside Türkiye and the EEA, including the USA; Google relies on the EU's standard contractual clauses and the EU–US Data Privacy Framework for these transfers. Details: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>. We share it with nobody else unless the law requires it.</p>
+    <p>The data is processed by Google (AdMob, Firebase, Google Play) and, on iPhone, by Apple (App Store, Game Center, iCloud), RevenueCat (records of purchases) and Meta (measuring ads, partly on its own behalf), and may be kept on servers outside Türkiye and the EEA, including the USA; Google relies on the EU's standard contractual clauses and the EU–US Data Privacy Framework for these transfers. Details: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>, <a href="https://www.facebook.com/privacy/policy/">Meta Privacy Policy</a>. We share it with nobody else unless the law requires it.</p>
 
     <h2>5. How long it is kept</h2>
     <ul>
@@ -159,7 +165,7 @@
       <li>The random player ID for matches against others: as long as we offer such matches. It is not tied to your name or email.</li>
       <li>Your name, your friends and your address for notifications: until you delete them.</li>
       <li>Calls to a match: deleted when they are answered or taken back; what remains, until the next call.</li>
-      <li>Ad data: Google's own periods.</li>
+      <li>Ad data and ad measurement: Google's and Meta's own periods.</li>
       <li>Messages written in the game: until you delete them, at most until 1 year after the matter is closed.</li>
       <li>Your emails: at most 1 year after the matter is closed.</li>
     </ul>
