@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Trust your ear? · Hearish</title>
+  <meta name="description" content="A friend challenges you: the same five notes for both of you, one try each.">
+  <meta property="og:title" content="Trust your ear?">
+  <meta property="og:description" content="The same five notes for both of you, one try each.">
+  <meta property="og:image" content="https://torkisstudio.com/hearish/icon.png">
+  <link rel="apple-touch-icon" href="/hearish/icon.png">
+  <link rel="icon" type="image/png" href="/hearish/icon.png">
+  <style>
+    :root { color-scheme: dark }
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 28px 24px; color: #F3EBDD;
+      background: radial-gradient(circle at 50% 34%, #15382F, #0B1F1B 55%, #071512) fixed; font: 17px/1.5 -apple-system, system-ui, sans-serif; text-align: center }
+    main { width: 100%; max-width: 380px }
+    img { width: 92px; height: 92px; border-radius: 21px; display: block; margin: 0 auto 26px }
+    h1 { font: 400 34px/1.15 ui-serif, Georgia, serif; margin: 0 0 12px; text-wrap: balance }
+    p { margin: 0; color: #A3B5AA; text-wrap: pretty }
+    #code { font: 300 50px/1 ui-serif, Georgia, serif; letter-spacing: .14em; margin: 30px -.14em 8px 0; color: #F3EBDD; user-select: all; -webkit-user-select: all }
+    a.go { display: block; margin-top: 12px; padding: 16px; border-radius: 30px; font-weight: 600; text-decoration: none; color: #F3EBDD; border: 1px solid #F3EBDD4D }
+    a.go.first { margin-top: 30px; background: #E5A26C; border-color: #E5A26C; color: #071512 }
+    a.go:focus-visible { outline: 3px solid #F3EBDD; outline-offset: 3px }
+    small { display: block; margin-top: 22px; color: #A3B5AA }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+<main>
+  <img src="/hearish/icon.png" alt="">
+  <h1 data-tr="Kulağına güveniyor musun?">Trust your ear?</h1>
+  <p data-tr="Bir arkadaşın seni yarışa çağırıyor. İkinize de aynı beş nota, ikinize de tek hak.">A friend challenges you. The same five notes for both of you, one try each.</p>
+  <div id="with" hidden>
+    <div id="code"></div>
+    <p data-tr="Oyunda “Bir kodum var”a dokunup bu kodu yaz.">In the game, tap “I have a code” and type this one.</p>
+    <a class="go first" id="open" href="#" data-tr="Oyunda aç">Open in Hearish</a>
+  </div>
+  <a class="go" href="https://apps.apple.com/app/id6854595940" data-tr="App Store'dan indir">Get it on the App Store</a>
+  <small data-tr="iPhone için. Davet edildiğin ilk yarışma ücretsiz.">For iPhone. The first duel you are invited to is free.</small>
+</main>
+<script>
+  const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase()
+  if (/^[A-HJKMNP-Z2-9]{6}$/.test(code)) {
+    document.getElementById('code').textContent = code
+    document.getElementById('open').href = 'hearish://duel?c=' + code
+    document.getElementById('with').hidden = false
+  }
+  if ((navigator.language || '').toLowerCase().startsWith('tr')) {
+    document.documentElement.lang = 'tr'
+    document.title = 'Kulağına güveniyor musun? · Hearish'
+    document.querySelectorAll('[data-tr]').forEach(e => { e.textContent = e.dataset.tr })
+  }
+</script>
+</body>
+</html>
